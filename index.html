@@ -1,0 +1,190 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Sushi Gold — лучший суши-бар с многолетней историей.">
+    <title>Sushi Gold | Главная</title>
+    
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;700&display=swap" rel="stylesheet">
+    
+    <style>
+        :root { --primary-color: #e63946; --dark-color: #1d3557; }
+        
+        /* Исправление футера (прижимаем вниз) */
+        html, body { height: 100%; }
+        body { display: flex; flex-direction: column; font-family: 'Montserrat', sans-serif; }
+        main { flex: 1 0 auto; }
+        footer { flex-shrink: 0; background-color: var(--dark-color); color: white; padding: 40px 0; }
+
+        .navbar-brand { font-weight: bold; color: var(--primary-color) !important; }
+        .cart-btn { position: relative; }
+        .cart-badge { 
+            position: absolute; top: -5px; right: -10px; 
+            background: var(--primary-color); color: white; 
+            border-radius: 50%; padding: 2px 6px; font-size: 0.75rem; 
+        }
+
+        /* Герой-секция */
+        .hero-section {
+            background: linear-gradient(rgba(0,0,0,0.7), rgba(43, 42, 42, 0.7)), url('fone.jpg');
+            background-size: cover; background-position: center;
+            color: white; padding: 120px 0; text-align: center;
+        }
+
+        /* История */
+        .story-section { padding: 80px 0; background: #fff; }
+        .story-img { border-radius: 20px; box-shadow: 0 10px 30px rgba(0,0,0,0.1); width: 100%; object-fit: cover; }
+
+        /* Карточки товаров */
+        .card-img-top { height: 220px; object-fit: cover; }
+        .card { transition: 0.3s; border: none; box-shadow: 0 5px 15px rgba(0,0,0,0.05); }
+        .card:hover { transform: translateY(-10px); }
+        .btn-buy { background-color: var(--dark-color); color: white; border-radius: 50px; border: none; padding: 10px; }
+        .btn-buy:hover { background-color: var(--primary-color); }
+    </style>
+</head>
+<body>
+
+    <header class="shadow-sm sticky-top bg-white">
+        <nav class="navbar navbar-expand-lg navbar-light container">
+            <a class="navbar-brand" href="index.html">🍣 SUSHI GOLD</a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav ms-auto me-4">
+                    <li class="nav-item"><a class="nav-link active fw-bold" href="index.html">Главная</a></li>
+                    <li class="nav-item"><a class="nav-link" href="data.html">Меню</a></li>
+                    <li class="nav-item"><a class="nav-link" href="auth.html">Личный кабинет</a></li>
+                </ul>
+                <a href="cart.html" class="btn btn-outline-danger rounded-pill cart-btn">
+                    🛒 Корзина <span id="cart-count" class="cart-badge">0</span>
+                </a>
+            </div>
+        </nav>
+    </header>
+
+    <main>
+        <section class="hero-section">
+            <div class="container">
+                <h1 class="display-2 fw-bold mb-3">Вкус, ставший историей</h1>
+                <p class="lead mb-4">Мы готовим суши так, как это делали мастера столетия назад.</p>
+                <a href="data.html" class="btn btn-danger btn-lg px-5 rounded-pill">Перейти в меню</a>
+            </div>
+        </section>
+
+        <section class="story-section">
+            <div class="container">
+                <div class="row align-items-center">
+<div class="col-md-6 mb-4 mb-md-0">
+                        <img src="history.jpg" alt="Наша история" class="story-img">
+                    </div>
+                    <div class="col-md-6 ps-md-5">
+                        <h2 class="fw-bold mb-4">Путь Sushi Gold</h2>
+                        <p class="text-muted">Наша история началась в 2010 году с маленького семейного киоска. Главным правилом основателя было: "Использовать только ту рыбу, которую ты бы подал своим детям".</p>
+                        <p class="text-muted">За 15 лет мы выросли в крупную сеть, но ценности остались прежними. Мы закупаем рис в провинции Ниигата, а лосось доставляется к нам каждое утро.</p>
+                        <div class="d-flex mt-4">
+                            <div class="me-4 text-center">
+                                <h3 class="fw-bold text-danger">15+</h3>
+                                <small>Лет опыта</small>
+                            </div>
+                            <div class="text-center">
+                                <h3 class="fw-bold text-danger">50к</h3>
+                                <small>Довольных клиентов</small>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section class="container py-5">
+            <h2 class="text-center mb-5 fw-bold">Хиты продаж</h2>
+            <div class="row g-4">
+                
+                <div class="col-md-4">
+                    <div class="card h-100">
+                        <img src="filadelfia1.png" class="card-img-top" alt="Ролл">
+                        <div class="card-body text-center">
+                            <h5>Филадельфия Премиум</h5>
+                            <p class="fw-bold text-danger fs-4">450 ₽</p>
+                            <button onclick="addToCart('Филадельфия', 450, 'sushi1.jpg')" class="btn btn-buy w-100">В корзину</button>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="col-md-4">
+                    <div class="card h-100">
+                        <img src="kaliforn.png" class="card-img-top" alt="Ролл">
+                        <div class="card-body text-center">
+                            <h5>Калифорния Люкс</h5>
+                            <p class="fw-bold text-danger fs-4">390 ₽</p>
+                            <button onclick="addToCart('Калифорния', 390, 'sushi2.jpg')" class="btn btn-buy w-100">В корзину</button>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="col-md-4">
+                    <div class="card h-100">
+                        <img src="sushiset.png" class="card-img-top" alt="Ролл">
+                        <div class="card-body text-center">
+                            <h5>Унаги Дракон</h5>
+                            <p class="fw-bold text-danger fs-4">550 ₽</p>
+                            <button onclick="addToCart('Унаги Дракон', 550, 'sushi3.jpg')" class="btn btn-buy w-100">В корзину</button>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+        </section>
+    </main>
+
+    <footer>
+        <div class="container text-center">
+            <div class="row">
+                <div class="col-md-4 mb-3">
+                    <h5 class="fw-bold">Sushi Gold</h5>
+                    <p class="small text-white-50">Лучшие традиции японской кухни в вашем городе.</p>
+                </div>
+                <div class="col-md-4 mb-3">
+                    <h5 class="fw-bold">Контакты</h5>
+                    <p class="small text-white-50 mb-1">📍 ул. Программистов, 102</p>
+                    <p class="small text-white-50">📞 +7 (800) 555-35-35</p>
+</div>
+                <div class="col-md-4 mb-3">
+                    <h5 class="fw-bold">График</h5>
+                    <p class="small text-white-50">Ежедневно: 10:00 — 23:00</p>
+                </div>
+            </div>
+            <hr class="bg-white my-4">
+            <p class="small text-white-50">© 2025 Все права защищены</p>
+        </div>
+    </footer>
+
+    <script>
+        function addToCart(name, price, img) {
+            // Читаем текущую корзину из памяти
+            let cart = JSON.parse(localStorage.getItem('sushiCart')) || [];
+            // Добавляем новый товар
+            cart.push({ name, price, img });
+            // Сохраняем обратно в память
+            localStorage.setItem('sushiCart', JSON.stringify(cart));
+            // Обновляем цифру на корзине
+            updateBadge();
+            alert(name + " добавлен в корзину!");
+        }
+
+        function updateBadge() {
+            let cart = JSON.parse(localStorage.getItem('sushiCart')) || [];
+            document.getElementById('cart-count').innerText = cart.length;
+        }
+        
+        // Запускаем обновление счетчика при загрузке страницы
+        window.onload = updateBadge;
+    </script>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>
